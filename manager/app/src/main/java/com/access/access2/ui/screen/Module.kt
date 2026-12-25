@@ -83,7 +83,7 @@ import com.access.access2.ui.component.ShortcutDialog
 import com.access.access2.ui.util.module.Shortcut
 import com.access.access2.ui.util.*
 import com.access.access2.ui.viewmodel.ModuleViewModel
-import com.access.access2.ui.webui.WebUIActivity
+import com.access.access2.ui.webui.DetailViewActivity
 import com.topjohnwu.superuser.io.SuFile
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -492,7 +492,7 @@ fun ModuleScreen(navigator: DestinationsNavigator) {
                     onClickModule = { id, name, hasWebUi ->
                         if (hasWebUi) {
                             webUILauncher.launch(
-                                Intent(context, WebUIActivity::class.java).apply {
+                                Intent(context, DetailViewActivity::class.java).apply {
                                     putExtra("is_internal_transition", true)
                                     setData("kernelsu://webui/$id".toUri())
                                     putExtra("id", id)

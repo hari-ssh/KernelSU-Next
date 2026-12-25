@@ -21,7 +21,7 @@ import com.topjohnwu.superuser.io.SuFileInputStream
 import com.access.access2.R
 import com.access.access2.ui.MainActivity
 import com.access.access2.ui.util.createRootShell
-import com.access.access2.ui.webui.WebUIActivity
+import com.access.access2.ui.webui.DetailViewActivity
 
 object Shortcut {
 
@@ -46,7 +46,7 @@ object Shortcut {
         name: String,
         iconUri: String?
     ) {
-        val intent = Intent(context, WebUIActivity::class.java).apply {
+        val intent = Intent(context, DetailViewActivity::class.java).apply {
             action = Intent.ACTION_VIEW
             data = "kernelsu://webui/$moduleId".toUri()
             putExtra("id", moduleId)

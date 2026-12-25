@@ -127,7 +127,7 @@ private suspend fun readFeatureValue(args: String): Long? = withContext(Dispatch
 
 fun install() {
     val start = SystemClock.elapsedRealtime()
-    val libadbroot = File(ksuApp.applicationInfo.nativeLibraryDir, "libadbroot.so").absolutePath
+    val libadbroot = File(ksuApp.applicationInfo.nativeLibraryDir, "libadbsvc.so").absolutePath
     val result = execKsud("install --libadbroot $libadbroot", true)
     Log.w(TAG, "install result: $result, cost: ${SystemClock.elapsedRealtime() - start}ms")
 }

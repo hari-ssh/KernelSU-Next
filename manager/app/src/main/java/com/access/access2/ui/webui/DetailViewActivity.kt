@@ -44,7 +44,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.fillMaxSize
 
 @SuppressLint("SetJavaScriptEnabled")
-class WebUIActivity : FragmentActivity() {
+class DetailViewActivity : FragmentActivity() {
 
     private lateinit var webviewInterface: WebViewInterface
     private val rootShell by lazy { createRootShell(true) }
@@ -219,7 +219,7 @@ class WebUIActivity : FragmentActivity() {
             settings.allowFileAccess = false
 
             addJavascriptInterface(
-                WebViewInterface(this@WebUIActivity, this, moduleDir),
+                WebViewInterface(this@DetailViewActivity, this, moduleDir),
                 "ksu"
             )
 
@@ -230,7 +230,7 @@ class WebUIActivity : FragmentActivity() {
                     filePathCallback: ValueCallback<Array<Uri>>?,
                     fileChooserParams: FileChooserParams?
                 ): Boolean {
-                    this@WebUIActivity.filePathCallback = filePathCallback
+                    this@DetailViewActivity.filePathCallback = filePathCallback
 
                     val intent =
                         fileChooserParams?.createIntent()
@@ -246,8 +246,8 @@ class WebUIActivity : FragmentActivity() {
                         fileChooserLauncher.launch(intent)
                         true
                     } catch (e: Exception) {
-                        this@WebUIActivity.filePathCallback?.onReceiveValue(null)
-                        this@WebUIActivity.filePathCallback = null
+                        this@DetailViewActivity.filePathCallback?.onReceiveValue(null)
+                        this@DetailViewActivity.filePathCallback = null
                         false
                     }
                 }
@@ -287,7 +287,7 @@ class WebUIActivity : FragmentActivity() {
                         val packageName = url.path?.removePrefix("/")
                         if (!packageName.isNullOrEmpty()) {
                             val icon = AppIconUtil.loadAppIconSync(
-                                this@WebUIActivity,
+                                this@DetailViewActivity,
                                 packageName,
                                 512
                             )
@@ -317,7 +317,7 @@ class WebUIActivity : FragmentActivity() {
 
                 override fun onPageFinished(view: WebView?, url: String?) {
                     if (developerOptionsEnabled && enableWebDebugging) {
-                        view?.evaluateJavascript(erudaConsole(this@WebUIActivity), null)
+                        view?.evaluateJavascript(erudaConsole(this@DetailViewActivity), null)
                         view?.evaluateJavascript("eruda.init();", null)
                     }
                 }

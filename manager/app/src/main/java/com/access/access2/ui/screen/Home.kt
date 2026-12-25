@@ -78,7 +78,7 @@ import com.access.access2.R
 import com.access.access2.ui.component.rememberConfirmDialog
 import com.access.access2.ui.theme.ORANGE
 import com.access.access2.ui.util.*
-import com.access.access2.ui.webui.WebUIActivity
+import com.access.access2.ui.webui.DetailViewActivity
 import com.access.access2.ui.util.restartActivity
 import com.access.access2.ui.util.module.LatestVersionInfo
 import com.access.access2.ui.viewmodel.ModuleViewModel
@@ -1486,7 +1486,7 @@ fun handleDynamicShortcuts(context: Context, moduleConfigs: List <Pair<ModuleVie
             .setIcon(IconCompat.createWithResource(context, iconRes))
             .setCategories(setOf(ShortcutInfo.SHORTCUT_CATEGORY_CONVERSATION))
             .setIntent(
-                Intent(context, WebUIActivity::class.java).apply {
+                Intent(context, DetailViewActivity::class.java).apply {
                     action = Intent.ACTION_VIEW
                     data = "kernelsu://webui/${module.id}".toUri()
                     putExtra("id", module.id)

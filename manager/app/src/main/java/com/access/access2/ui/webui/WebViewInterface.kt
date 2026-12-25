@@ -200,7 +200,7 @@ class WebViewInterface(
 
     @JavascriptInterface
     fun enableInsets(enable: Boolean = true) {
-        if (context is WebUIActivity) {
+        if (context is DetailViewActivity) {
             context.enableInsets(enable)
         }
     }

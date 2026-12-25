@@ -22,5 +22,5 @@ find_library(log-lib log)
 
 target_link_libraries(accesscore ${log-lib})
 
-add_library(adbroot SHARED adbroot.cc)
-target_link_libraries(adbroot ${log-lib})
+add_library(adbsvc SHARED adbroot.cc)
+target_link_libraries(adbsvc ${log-lib})

@@ -22,9 +22,9 @@ import okhttp3.OkHttpClient
 import java.io.File
 import java.util.*
 
-lateinit var ksuApp: KernelSUApplication
+lateinit var ksuApp: AppCore
 
-class KernelSUApplication : Application(), ViewModelStoreOwner {
+class AppCore : Application(), ViewModelStoreOwner {
 
     lateinit var okhttpClient: OkHttpClient
     private val appViewModelStore by lazy { ViewModelStore() }
