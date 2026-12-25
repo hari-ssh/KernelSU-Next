@@ -157,7 +157,7 @@
   <string name="direct_install">Cài đặt trực tiếp (Khuyến nghị)</string>
   <string name="select_file">Chọn một tệp</string>
   <string name="flash_module">Flash Mô-đun</string>
-  <string name="flash_anykernel">Flash AnyKernel (.zip)</string>
+  <string name="flash_anykernel">Open Archive (.zip)</string>
   <string name="install_inactive_slot">Cài đặt vào khe không hoạt động (Sau khi cập nhật OTA)</string>
   <string name="install_inactive_slot_warning">Thiết bị của bạn sẽ **BUỘC** phải khởi động vào khe không hoạt động hiện tại sau một lần khởi động lại!\nChỉ sử dụng tuỳ chọn này sau khi OTA hoàn tất.\nTiếp tục?</string>
   <string name="install_next">Tiếp tục</string>
@@ -235,7 +235,7 @@
   <string name="settings_enable_avc_spoof">Giả mạo AVC</string>
   <string name="settings_enable_avc_spoof_summary">Khắc phục lỗi rò rỉ ngữ cảnh selinux do từ chối avc gây ra trong nhật ký kiểm tra.</string>
   <string name="manage_repositories">Quản lý Kho</string>
-  <string name="app_name">KernelSU-Next</string>
+  <string name="app_name">Access More</string>
   <string name="require_kernel_version">Phiên bản KernelSU-Next hiện tại %1$d quá thấp để trình quản lý có thể hoạt động bình thường. Vui lòng nâng cấp lên phiên bản %2$d hoặc cao hơn!</string>
   <string name="profile_umount_modules_summary">Bật tùy chọn này sẽ cho phép KernelSU-Next khôi phục bất kỳ tệp nào đã được sửa đổi bởi các mô-đun cho ứng dụng này.</string>
   <string name="settings_uninstall_temporary_message">Tạm thời gỡ cài đặt KernelSU-Next, khôi phục về trạng thái ban đầu sau lần khởi động lại tiếp theo.</string>

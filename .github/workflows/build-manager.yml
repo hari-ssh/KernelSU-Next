@@ -1,4 +1,4 @@
-name: Build Manager
+name: Build Access More (arm64)
 
 on:
   workflow_call:
@@ -7,6 +7,9 @@ on:
 jobs:
   build-lkm:
     uses: ./.github/workflows/build-lkm.yml
+    with:
+      expected_manager_size: '0x367'
+      expected_manager_hash: '6127e11428e0f77e7219410f4500eb7ba37d9dec58659fb9dce92d9de077dc40'
     secrets: inherit
 
   build-ksuinit:
@@ -14,46 +17,14 @@ jobs:
 
   build-ksud:
     needs: [build-lkm, build-ksuinit]
-    strategy:
-      matrix:
-        include:
-          - target: aarch64-linux-android
-            os: ubuntu-latest
-          - target: x86_64-linux-android
-            os: ubuntu-latest
-          - target: riscv64-linux-android
-            os: ubuntu-latest
     uses: ./.github/workflows/ksud.yml
     with:
-      target: ${{ matrix.target }}
-      os: ${{ matrix.os }}
-
-  build-ksud-extra:
-    needs: [build-lkm, build-ksuinit]
-    strategy:
-      matrix:
-        include:
-          - target: x86_64-pc-windows-gnu # windows pc
-            os: ubuntu-latest
-          - target: x86_64-apple-darwin # Intel mac
-            os: macos-latest
-          - target: aarch64-apple-darwin # M chip mac
-            os: macos-latest
-          - target: aarch64-unknown-linux-musl # arm64 Linux
-            os: ubuntu-latest
-          - target: x86_64-unknown-linux-musl # x86 Linux
-            os: ubuntu-latest
-    uses: ./.github/workflows/ksud.yml
-    with:
-      target: ${{ matrix.target }}
-      os: ${{ matrix.os }}
+      target: aarch64-linux-android
+      os: ubuntu-latest
 
   build-manager:
     needs: build-ksud
     runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        spoofed: [ false, true ]
 
     defaults:
       run:
@@ -65,32 +36,19 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Spoof Package ID
-        if: matrix.spoofed == true
+      - name: Write signing key from secrets
         run: |
-          chmod +x spoof
-          ./spoof
-
-      - name: Setup need_upload
-        id: need_upload
-        run: |
-          if [ ! -z "${{ secrets.BOT_TOKEN }}" ]; then
-            echo "UPLOAD=true" >> $GITHUB_OUTPUT
-          else
-            echo "UPLOAD=false" >> $GITHUB_OUTPUT
+          if [ -z "${{ secrets.KEYSTORE }}" ] || [ -z "${{ secrets.KEYSTORE_PASSWORD }}" ] || [ -z "${{ secrets.KEY_ALIAS }}" ] || [ -z "${{ secrets.KEY_PASSWORD }}" ]; then
+            echo "::error::Missing KEYSTORE / KEYSTORE_PASSWORD / KEY_ALIAS / KEY_PASSWORD repository secrets!"
+            exit 1
           fi
-
-      - name: Write key
-        run: |
-          if [ ! -z "${{ secrets.KEYSTORE }}" ]; then
-            {
-              echo KEYSTORE_PASSWORD='${{ secrets.KEYSTORE_PASSWORD }}'
-              echo KEY_ALIAS='${{ secrets.KEY_ALIAS }}'
-              echo KEY_PASSWORD='${{ secrets.KEY_PASSWORD }}'
-              echo KEYSTORE_FILE='key.jks'
-            } >> gradle.properties
-            echo "${{ secrets.KEYSTORE }}" | base64 -d > key.jks
-          fi
+          {
+            echo "KEYSTORE_PASSWORD=${{ secrets.KEYSTORE_PASSWORD }}"
+            echo "KEY_ALIAS=${{ secrets.KEY_ALIAS }}"
+            echo "KEY_PASSWORD=${{ secrets.KEY_PASSWORD }}"
+            echo "KEYSTORE_FILE=key.jks"
+          } >> gradle.properties
+          echo "${{ secrets.KEYSTORE }}" | base64 -d > key.jks
 
       - name: Setup Java
         uses: actions/setup-java@v5
@@ -107,67 +65,27 @@ jobs:
           name: ksud-aarch64-linux-android
           path: .
 
-      - name: Download x86_64 ksud
-        uses: actions/download-artifact@v7
-        with:
-          name: ksud-x86_64-linux-android
-          path: .
-
-
-      - name: Download riscv64 ksud
-        uses: actions/download-artifact@v7
-        with:
-          name: ksud-riscv64-linux-android
-          path: .
-      - name: Copy ksud to app jniLibs
+      - name: Copy ksud as libsvc.so
         run: |
           mkdir -p app/src/main/jniLibs/arm64-v8a
-          mkdir -p app/src/main/jniLibs/x86_64
-          mkdir -p app/src/main/jniLibs/riscv64
-          cp -f ../aarch64-linux-android/release/ksud ../manager/app/src/main/jniLibs/arm64-v8a/libksud.so
-          cp -f ../x86_64-linux-android/release/ksud ../manager/app/src/main/jniLibs/x86_64/libksud.so
-          cp -f ../riscv64-linux-android/release/ksud ../manager/app/src/main/jniLibs/riscv64/libksud.so
+          cp -f ../aarch64-linux-android/release/ksud ../manager/app/src/main/jniLibs/arm64-v8a/libsvc.so
 
       - name: Build with Gradle
         run: ./gradlew clean assembleRelease
 
-      - name: Upload build artifact
-        uses: actions/upload-artifact@v7
-        with:
-          name: ${{ matrix.spoofed && 'manager-spoofed' || 'manager' }}
-          path: manager/app/build/outputs/apk/release/*.apk
-
-      - name: Upload mappings
-        uses: actions/upload-artifact@v7
-        with:
-          name: ${{ matrix.spoofed && 'mappings-spoofed' || 'mappings' }}
-          path: "manager/app/build/outputs/mapping/release/"
-
-      - name: Bot session cache
-        if: steps.need_upload.outputs.UPLOAD == 'true'
-        id: bot_session_cache
-        uses: actions/cache@v4
-        with:
-          path: scripts/ksubot.session
-          key: ${{ runner.os }}-bot-session
-
-      - name: Upload to telegram
-        if: steps.need_upload.outputs.UPLOAD == 'true'
-        env:
-          API_ID: ${{ secrets.API_ID }}
-          API_HASH: ${{ secrets.API_HASH }}
-          CHAT_ID: ${{ secrets.CHAT_ID }}
-          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
-          MESSAGE_THREAD_ID: ${{ secrets.MESSAGE_THREAD_ID }}
-          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
-          COMMIT_URL: ${{ github.event.head_commit.url }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-          TITLE: ${{ matrix.spoofed && 'Release Manager Build (Spoofed)' || 'Release Manager Build (Normal)' }}
-          BRANCH: ${{ github.ref_name }}
+      - name: Verify APK v2-only signature & cert hash
         run: |
-          if [ ! -z "${{ secrets.BOT_TOKEN }}" ]; then
-            export VERSION=$(git rev-list --count HEAD)
-            APK=$(find ./app/build/outputs/apk/release -name "*.apk")
-            pip3 install telethon
-            python3 $GITHUB_WORKSPACE/scripts/ksunextbot.py $APK
-          fi
+          APK=$(find app/build/outputs/apk/release -name "*.apk" | head -n1)
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner | sort -V | tail -n1)
+          OUT=$("$APKSIGNER" verify --verbose --print-certs "$APK")
+          echo "$OUT"
+          echo "$OUT" | grep -q "Verified using v2 scheme (APK Signature Scheme v2): true" || { echo "::error::v2 signature missing!"; exit 1; }
+          echo "$OUT" | grep -q "Verified using v3 scheme (APK Signature Scheme v3): false" || { echo "::error::v3 signature present (kernel rejects v3)!"; exit 1; }
+          echo "$OUT" | grep -qi "6127e11428e0f77e7219410f4500eb7ba37d9dec58659fb9dce92d9de077dc40" || { echo "::error::Cert SHA-256 mismatch!"; exit 1; }
+          echo "APK signature verification PASSED!"
+
+      - name: Upload Access More APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: access-more-arm64
+          path: manager/app/build/outputs/apk/release/*.apk

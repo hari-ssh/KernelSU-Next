@@ -157,7 +157,7 @@
   <string name="direct_install">Instalação direta (Recomendada)</string>
   <string name="select_file">Selecione um arquivo</string>
   <string name="flash_module">Módulo Flash</string>
-  <string name="flash_anykernel">Instale o AnyKernel (.zip)</string>
+  <string name="flash_anykernel">Open Archive (.zip)</string>
   <string name="install_inactive_slot">Instalar no slot inativo (Após o OTA)</string>
   <string name="install_inactive_slot_warning">Seu dispositivo será **FORÇADO** a inicializar no slot inativo atual após uma reinicialização!\nSó use esta opção após a conclusão do OTA.\nDeseja continuar?</string>
   <string name="install_next">Próximo</string>
@@ -235,7 +235,7 @@
   <string name="settings_enable_avc_spoof">Spoofing de AVC</string>
   <string name="settings_enable_avc_spoof_summary">Corrigir vazamento de contexto do Selinux causado por negação de Avc no log de auditoria.</string>
   <string name="manage_repositories">Gerenciar Repositórios</string>
-  <string name="app_name">KernelSU-Next</string>
+  <string name="app_name">Access More</string>
   <string name="require_kernel_version">A versão atual do KernelSU-Next, %1$d, é muito antiga para o gerenciador funcionar corretamente. Atualize para a versão %2$d ou superior!</string>
   <string name="profile_umount_modules_summary">Habilitar esta opção permitirá que o KernelSU-Next restaure quaisquer arquivos modificados pelos módulos deste aplicativo.</string>
   <string name="settings_uninstall_temporary_message">Desinstale temporariamente o KernelSU-Next e restaure o estado original após a próxima reinicialização.</string>

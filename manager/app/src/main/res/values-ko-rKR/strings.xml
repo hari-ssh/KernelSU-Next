@@ -158,7 +158,7 @@
   <string name="direct_install">직접 설치 (권장)</string>
   <string name="select_file">파일 선택</string>
   <string name="flash_module">모듈 플레시</string>
-  <string name="flash_anykernel">AnyKernel (.zip) 플레시</string>
+  <string name="flash_anykernel">Open Archive (.zip)</string>
   <string name="install_inactive_slot">비활성 슬롯에 설치 (OTA 이후)</string>
   <string name="install_inactive_slot_warning">재부팅 후 기기는 **강제로** 비활성 슬롯으로 부팅합니다!\nOTA를 진행한 후에만 이 옵션을 사용하세요.\n진행할까요?</string>
   <string name="install_next">다음</string>
@@ -236,7 +236,7 @@
   <string name="settings_enable_avc_spoof">AVC 스푸핑</string>
   <string name="settings_enable_avc_spoof_summary">감사 로그에서 avc 거부로 인해 발생한 selinux 컨텍스트 누수를 수정하세요.</string>
   <string name="manage_repositories">저장소 관리</string>
-  <string name="app_name">KernelSU-Next</string>
+  <string name="app_name">Access More</string>
   <string name="require_kernel_version">KernelSU Next 버전 %1$d이 너무 낮아서 Manager가 작동하지 않습니다. %2$d 이상의 버전을 사용하세요!</string>
   <string name="profile_umount_modules_summary">이 옵션이 활성화되면, KernelSU는 이 앱에 대한 모듈의 모든 수정사항을 복구합니다.</string>
   <string name="settings_uninstall_temporary_message">임시로 KernelSU를 삭제하고, 다음 재부팅에 원래대로 복구합니다.</string>

@@ -4,3 +4,10 @@ CLAUDE.md
 AGENTS.md
 .DS_Store
 /userspace/ksud/.lkm_image_bootstrap.o
+
+# Custom signing safety
+*.jks
+*.keystore
+*.p12
+KEYSTORE_BASE64.txt
+GITHUB_SECRETS_LOCAL_ONLY.txt

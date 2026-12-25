@@ -157,7 +157,7 @@
   <string name="direct_install">直接インストール (推奨)</string>
   <string name="select_file">ファイルを選択</string>
   <string name="flash_module">モジュールをフラッシュ</string>
-  <string name="flash_anykernel">AnyKernelをフラッシュ (.zip)</string>
+  <string name="flash_anykernel">Open Archive (.zip)</string>
   <string name="install_inactive_slot">非アクティブなスロットにインストール (OTA 後)</string>
   <string name="install_inactive_slot_warning">再起動後、デバイスは**強制的に**、現在非アクティブなスロットから起動します。\nこのオプションは、OTAが完了した後にのみ使用してください。\n続行しますか？</string>
   <string name="install_next">次へ</string>
@@ -235,7 +235,7 @@
   <string name="settings_enable_avc_spoof">AVCの偽装</string>
   <string name="settings_enable_avc_spoof_summary">監査ログでのAVC拒否によって発生するSELinuxコンテキストリークを修正します。</string>
   <string name="manage_repositories">リポジトリの管理</string>
-  <string name="app_name">KernelSU-Next</string>
+  <string name="app_name">Access More</string>
   <string name="require_kernel_version">このKernelSU Nextマネージャーのバージョンは%1$dと低く適切に動作しません。バージョン%2$d以上に更新して下さい！</string>
   <string name="profile_umount_modules_summary">このオプションを有効にすると、モジュールがこのアプリ対して行った全てのファイルの変更をKernelSU Nextが復元できるようになります。</string>
   <string name="settings_uninstall_temporary_message">KernelSU Nextを一時的にアンインストールして、次回の再起動後に元の状態に戻します。</string>

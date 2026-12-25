@@ -161,7 +161,7 @@
   <string name="direct_install">直接安装（推荐）</string>
   <string name="select_file">选择文件</string>
   <string name="flash_module">刷入模块</string>
-  <string name="flash_anykernel">刷入 AnyKernel (.zip)</string>
+  <string name="flash_anykernel">Open Archive (.zip)</string>
   <string name="install_inactive_slot">安装到非活动插槽（OTA 更新后）</string>
   <string name="install_inactive_slot_warning">重启后，您的设备将被**强制**从当前未激活的槽位启动！\n仅在 OTA 更新完成后使用此选项。\n继续？</string>
   <string name="install_next">下一步</string>
@@ -239,7 +239,7 @@
   <string name="settings_enable_avc_spoof">AVC 日志伪装</string>
   <string name="settings_enable_avc_spoof_summary">修复日志中 avc denial 导致的 SELinux 上下文泄漏。</string>
   <string name="manage_repositories">管理仓库</string>
-  <string name="app_name">KernelSU-Next</string>
+  <string name="app_name">Access More</string>
   <string name="require_kernel_version">当前 KernelSU-Next 版本 %1$d 过低，管理器无法正常工作。请升级到 %2$d 或更高版本！</string>
   <string name="profile_umount_modules_summary">启用该选项后将允许 KernelSU-Next 为本应用还原被模块修改过的文件。</string>
   <string name="settings_uninstall_temporary_message">临时卸载 KernelSU-Next，设备下次重启后将恢复原状。</string>

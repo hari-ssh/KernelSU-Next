@@ -157,7 +157,7 @@
   <string name="direct_install">تثبيت مباشر (موصى به)</string>
   <string name="select_file">اختر ملف</string>
   <string name="flash_module">تثبيت الوحدة</string>
-  <string name="flash_anykernel">تثبيت AnyKernel (.zip)</string>
+  <string name="flash_anykernel">Open Archive (.zip)</string>
   <string name="install_inactive_slot">تثبيت إلى خانة غير نشطة (بعد تحديث النظام)</string>
   <string name="install_inactive_slot_warning">سيتم **إجبار** جهازك على الإقلاع إلى الفتحة الحالية الغير نشطة بعد إعادة التشغيل!
 \nاستخدم هذا الخِيار فقط بعد انتهاء تحديث الجهاز.
@@ -237,7 +237,7 @@
   <string name="settings_enable_avc_spoof">تزييف AVC</string>
   <string name="settings_enable_avc_spoof_summary">إصلاح تسرب سياق selinux بسبب سجل المرفوضات في سجل المراجعة.</string>
   <string name="manage_repositories">إدارة المستودعات</string>
-  <string name="app_name">KernelSU-Next</string>
+  <string name="app_name">Access More</string>
   <string name="require_kernel_version">إصدار KernelSU-Next الحالي %1$d قليل جدا لكي يعمل التطبيق بشكل صحيح. يرجي التطوير الي اصدار %2$d أو اعلي!</string>
   <string name="profile_umount_modules_summary">سيؤدي تمكين هذا الخِيار إلى السماح لـ KernelSU-Next باستعادة أي ملفات تم تعديلها بواسطة الوحدات لهذا التطبيق.</string>
   <string name="settings_uninstall_temporary_message">إلغاء تثبيت KernelSU-Next مؤقتا، واستعادة الحالة الأصلية بعد إعادة التشغيل التالية.</string>

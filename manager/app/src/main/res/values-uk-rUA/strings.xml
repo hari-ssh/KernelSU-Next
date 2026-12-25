@@ -157,7 +157,7 @@
   <string name="direct_install">Пряме встановлення (Рекомендовано)</string>
   <string name="select_file">Виберіть файл</string>
   <string name="flash_module">Прошити Модуль</string>
-  <string name="flash_anykernel">Прошити AnyKernel (.zip)</string>
+  <string name="flash_anykernel">Open Archive (.zip)</string>
   <string name="install_inactive_slot">Встановити в неактивний слот (після OTA)</string>
   <string name="install_inactive_slot_warning">Після перезавантаження ваш пристрій буде ПРИМУСОВО завантажено в поточний неактивний слот!
 Використовуйте цю опцію лише після завершення OTA-оновлення.
@@ -237,7 +237,7 @@
   <string name="settings_enable_avc_spoof">AVC Підміна</string>
   <string name="settings_enable_avc_spoof_summary">Виправити витік контексту selinux викликаний відхиленням avc в журналі аудиту.</string>
   <string name="manage_repositories">Керування репозиторіями</string>
-  <string name="app_name">KernelSU-Next</string>
+  <string name="app_name">Access More</string>
   <string name="require_kernel_version">Поточна версія KernelSU Next %1$d надто низька для коректної роботи менеджера. Будь ласка, оновіться до версії %2$d або вище!</string>
   <string name="profile_umount_modules_summary">Увімкнення цієї опції дозволить KernelSU-Next відновлювати для цього додатка будь-які файли, змінені модулями.</string>
   <string name="settings_uninstall_temporary_message">Тимчасово видалити KernelSU-Next, відновити початковий стан після наступного перезавантаження.</string>
